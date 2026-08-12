@@ -74,14 +74,16 @@
             <th>Product</th>
             <th class="text-right">Quantity</th>
             <th class="text-right">Price</th>
+            <th class="text-right">Total</th>
         </tr>
     </thead>
     @foreach (var item in Model.OrderDetails)
     { 
         <tr>
-            <td>@item.Product.Name</td>
+            <td><img src="~/img/products/drinks-placeholder.png" alt="Placeholder Image" length="50" width="50"/> @item.Product.Name</td>
             <td class="text-right">@item.Quantity</td>
             <td class="text-right">@item.Price.ToString("C")</td>
+            <td class="text-right">@{(item.Quantity * item.Price).ToString("C");}</td>
         </tr>
     }
 </table>
